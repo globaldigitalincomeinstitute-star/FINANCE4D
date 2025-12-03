@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0f1115"/>
+  <title>4D Finance — Mini App</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">4D</div>
+      <div class="title">4D Finance — Dashboard</div>
+    </div>
+    <button id="refreshBtn" class="btn small">Atualizar</button>
+  </header>
+
+  <main class="container">
+    <section class="card summary">
+      <div class="saldo">
+        <h3>Saldo Atual</h3>
+        <div id="saldoValor" class="saldo-valor">R$ 0,00</div>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="label">Entradas</div>
+          <div id="entradas" class="value">R$ 0,00</div>
+        </div>
+        <div class="metric">
+          <div class="label">Saídas</div>
+          <div id="saidas" class="value">R$ 0,00</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card list">
+      <div class="list-head">
+        <h4>Transações recentes</h4>
+        <button id="addBtn" class="btn">+ Adicionar</button>
+      </div>
+      <ul id="txList" class="tx-list"></ul>
+    </section>
+  </main>
+
+  <!-- Modal simples -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-inner">
+      <h4>Adicionar Transação</h4>
+      <form id="txForm">
+        <label>Data<input type="date" name="date" required></label>
+        <label>Tipo
+          <select name="tipo">
+            <option value="Receita">Receita</option>
+            <option value="Despesa">Despesa</option>
+          </select>
+        </label>
+        <label>Categoria<input name="categoria" type="text" required></label>
+        <label>Valor<input name="valor" type="number" step="0.01" required></label>
+        <div class="modal-actions">
+          <button type="submit" class="btn primary">Salvar</button>
+          <button type="button" id="cancelBtn" class="btn">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
